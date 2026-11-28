@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Job Copilot</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-text: #ffffff;
+      --warn: #b45309;
+      --ok: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #3b82f6;
+      }
+    }
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 12px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: var(--ok); }
+    .badge.warn { color: var(--warn); border-color: var(--warn); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    .actions { display: grid; gap: 7px; margin-bottom: 10px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--card);
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    label.inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    ul { margin: 6px 0 0 16px; padding: 0; font-size: 12px; }
+    li { margin-bottom: 3px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>
+    <span>Job Copilot</span>
+    <span id="connBadge" class="badge">Checking...</span>
+  </h1>
+
+  <div class="card" id="jobCard">
+    <div id="jobSummary" class="muted">Connecting to local dashboard server...</div>
+  </div>
+
+  <div class="actions">
+    <button id="autofillBtn" class="primary" type="button">Autofill Current Step</button>
+    <button id="nextStepBtn" type="button">Next Step (Safe - Never Submits)</button>
+    <button id="captureBtn" type="button">Save Job &amp; Full JD to Copilot</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div id="resultSummary"></div>
+    <ul id="reviewList"></ul>
+  </div>
+
+  <div class="card">
+    <label for="serverInput" class="muted">Local Dashboard URL</label>
+    <input id="serverInput" type="text" value="http://127.0.0.1:8765">
+    <label class="inline">
+      <input id="useAiCheckbox" type="checkbox">
+      Allow AI drafts for open-ended textareas (flagged for review)
+    </label>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

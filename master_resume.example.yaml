@@ -1,0 +1,68 @@
+# Master Resume Source of Truth
+# Copy to `master_resume.yaml` (gitignored) and populate with your real experience.
+# The no-fabrication verifier rejects any tailored output containing skills, numbers,
+# employers, or degrees absent from this file.
+
+basics:
+  name: "Your Name"
+  headline: "Backend & Data Engineer"
+  email: "you@example.com"
+  phone: "+91-90000-00000"
+  location: "Bengaluru, India"
+  links:
+    linkedin: "https://www.linkedin.com/in/your-handle/"
+    github: "https://github.com/your-handle"
+
+summary: >
+  Software engineer with 3 years of experience building reliable Python APIs,
+  distributed data pipelines, and PostgreSQL-backed services.
+
+skills:
+  languages:
+    - "Python"
+    - "SQL"
+  frameworks_and_tools:
+    - "FastAPI"
+    - "Django"
+    - "PostgreSQL"
+    - "Redis"
+    - "Docker"
+    - "AWS"
+    - "Git"
+    - "pytest"
+
+experience:
+  - company: "Example Tech Pvt Ltd"
+    title: "Software Engineer"
+    location: "Bengaluru, India"
+    start_date: "2023-07"
+    end_date: "Present"
+    bullets:
+      - "Built REST APIs in FastAPI serving 120,000 daily active requests with p99 latency under 180ms."
+      - "Optimized PostgreSQL queries and added Redis caching, reducing database CPU usage by 35%."
+      - "Designed ETL jobs in Python processing 4M events per day into warehouse tables."
+
+  - company: "Sample Analytics Corp"
+    title: "Junior Software Engineer"
+    location: "Hyderabad, India"
+    start_date: "2022-01"
+    end_date: "2023-06"
+    bullets:
+      - "Automated reporting pipelines with Python and SQL, saving 10 hours per week of manual work."
+      - "Added unit and integration test suites using pytest, increasing code coverage from 45% to 82%."
+
+education:
+  - institution: "Example Institute of Technology"
+    degree: "B.Tech in Computer Science and Engineering"
+    graduation_year: "2021"
+
+projects:
+  - name: "LogStream Processor"
+    tech:
+      - "Python"
+      - "PostgreSQL"
+      - "Docker"
+    bullets:
+      - "Implemented a lightweight log aggregator handling 5,000 events/second in Docker containers."
+
+certifications: []

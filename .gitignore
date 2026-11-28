@@ -1,0 +1,27 @@
+# Virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Personal configuration and credentials (never commit)
+config.yaml
+master_resume.yaml
+answer_bank.yaml
+.env
+
+# Runtime database, logs, outputs, and local Playwright profile
+data/
+outputs/
+.playwright_profile/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# OS files
+.DS_Store

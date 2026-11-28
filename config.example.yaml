@@ -1,0 +1,159 @@
+# Job Copilot Configuration
+# Copy this file to `config.yaml` (gitignored) and customize for your profile.
+# Secrets should be supplied via environment variables, never pasted here.
+
+profile:
+  name: "Your Name"
+  email: "you@example.com"
+  phone: "+91-90000-00000"
+  linkedin_url: "https://www.linkedin.com/in/your-handle/"
+  github_url: "https://github.com/your-handle"
+  target_roles:
+    - "Backend Engineer"
+    - "Software Engineer"
+    - "Data Engineer"
+  experience_years: 3.0
+  preferred_locations:
+    - "Bengaluru"
+    - "Hyderabad"
+    - "Remote"
+  remote_ok: true
+  salary_floor: 1800000
+  salary_currency: "INR"
+  skills:
+    - "Python"
+    - "SQL"
+    - "PostgreSQL"
+    - "FastAPI"
+    - "Docker"
+    - "AWS"
+  deal_breakers:
+    - "unpaid"
+    - "night shift"
+    - "commission only"
+
+paths:
+  db_path: "data/jobs.db"
+  log_path: "data/copilot.log"
+  master_resume_path: "master_resume.yaml"
+  answer_bank_path: "answer_bank.yaml"
+  output_dir: "outputs"
+  browser_profile_dir: ".playwright_profile"
+
+ai:
+  # Options: "none" (zero AI, deterministic TF-IDF), "gemini", "ollama"
+  provider: "none"
+  gemini_model: "gemini-3-flash-preview"
+  gemini_api_key_env: "GEMINI_API_KEY"
+  ollama_base_url: "http://localhost:11434"
+  ollama_model: "llama3.2"
+  ollama_embed_model: "nomic-embed-text"
+
+collectors:
+  http_timeout_seconds: 15
+  max_retries: 3
+  retry_backoff_seconds: 1.5
+  user_agent: "JobCopilot/0.1 (+local personal job tracker)"
+
+  # Add Greenhouse board slugs (from https://boards.greenhouse.io/<slug>)
+  greenhouse_slugs: []
+  # Example:
+  # greenhouse_slugs:
+  #   - "stripe"
+  #   - "razorpay"
+
+  # Add Lever company slugs (from https://jobs.lever.co/<slug>)
+  lever_slugs: []
+  # Example:
+  # lever_slugs:
+  #   - "netflix"
+
+  # Add Ashby board slugs (from https://jobs.ashbyhq.com/<slug>)
+  ashby_slugs: []
+  # Example:
+  # ashby_slugs:
+  #   - "linear"
+
+  # Add Workable, SmartRecruiters, and Recruitee slugs
+  workable_slugs: []
+  smartrecruiters_slugs: []
+  recruitee_slugs: []
+
+  # Built-in free multi-company public job boards (no company slugs needed)
+  public_boards:
+    - "remotive"
+    - "arbeitnow"
+    - "remoteok"
+    - "himalayas"
+    - "jobicy"
+
+  # Public RSS / Atom job feeds
+  rss_feeds: []
+  # Example:
+  # rss_feeds:
+  #   - name: "weworkremotely-backend"
+  #     url: "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss"
+
+  # Any public company / startup / niche career page URL (auto-discovers embedded ATS, JSON-LD, or job links)
+  career_pages: []
+  # Example:
+  # career_pages:
+  #   - name: "startup-careers"
+  #     url: "https://startup.example/careers"
+  #     max_links: 20
+
+  # Read-only IMAP parser for LinkedIn / Naukri / Indeed job-alert emails
+  email_imap:
+    enabled: false
+    host: "imap.gmail.com"
+    port: 993
+    username: ""
+    password_env: "COPILOT_IMAP_PASSWORD"
+    folder: "INBOX"
+    lookback_days: 7
+    max_messages: 100
+    allowed_senders:
+      - "linkedin.com"
+      - "naukri.com"
+      - "indeed.com"
+
+filters:
+  allowed_locations:
+    - "Bengaluru"
+    - "Bangalore"
+    - "Hyderabad"
+    - "Pune"
+    - "India"
+    - "Remote"
+  exclude_title_keywords:
+    - "intern"
+    - "principal"
+    - "staff"
+    - "director"
+    - "vp"
+    - "sales"
+  max_posting_age_days: 30
+  max_experience_gap_years: 2.0
+  # Optional hard cap on required minimum years of experience (e.g., 1.0 for freshers)
+  max_experience_years: null
+  min_salary: 1800000
+  deal_breaker_phrases:
+    - "unpaid"
+    - "night shift"
+    - "us shift"
+    - "rotational shift"
+    - "bond"
+  ghost_repost_threshold: 3
+  ghost_max_age_days: 60
+
+scoring:
+  weights:
+    title_match: 0.25
+    skills_overlap: 0.30
+    text_similarity: 0.20
+    seniority_fit: 0.15
+    salary_fit: 0.10
+
+followup:
+  remind_after_days: 7
+  digest_top_n: 15

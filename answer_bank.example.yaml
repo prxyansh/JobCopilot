@@ -1,0 +1,32 @@
+# Answer Bank & Writing Voice Samples
+# Copy to `answer_bank.yaml` (gitignored) and customize your approved responses.
+
+standard_answers:
+  work_authorization_india: "Yes, authorized to work in India without sponsorship."
+  work_authorization_us: "No, would require visa sponsorship for US roles."
+  requires_sponsorship: "No"
+  notice_period: "30 days (negotiable)"
+  current_location: "Bengaluru, India"
+  willing_to_relocate: "Yes, for Bengaluru, Hyderabad, or remote roles."
+  expected_salary: "Negotiable around market range; floor of 18 LPA."
+  years_of_experience: "3"
+  highest_education: "B.Tech in Computer Science and Engineering"
+
+custom_templates:
+  why_this_company: >
+    I enjoy building dependable backend systems and data pipelines where reliability
+    and latency directly shape the user experience. {company}'s work on {domain_hint}
+    aligns closely with my background in Python, FastAPI, and PostgreSQL.
+  proud_project: >
+    At Example Tech Pvt Ltd, I diagnosed slow PostgreSQL reporting endpoints, reworked
+    the indexing strategy, and added Redis caching, cutting database CPU load by 35%.
+
+# Paste 2-3 short notes/emails you actually wrote so Stage 3 cover notes match your voice.
+voice_samples:
+  - >
+    Hi team, I noticed you are hiring for a backend engineer working on high-throughput
+    APIs. Over the last three years I have built Python and PostgreSQL services handling
+    six-figure daily traffic, and I would be glad to share how that maps to your stack.
+  - >
+    Thanks for reviewing my application. I prefer straightforward engineering work: clear
+    interfaces, solid test coverage, and measurable latency improvements.

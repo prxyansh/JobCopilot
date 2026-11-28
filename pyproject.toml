@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-copilot"
+version = "0.1.0"
+description = "Zero-cost, local-first personal job search automation system"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "python-dateutil>=2.8",
+    "python-docx>=1.1",
+    "playwright>=1.45",
+]
+
+[project.optional-dependencies]
+tailor = [
+    "python-docx>=1.1",
+]
+autofill = [
+    "playwright>=1.45",
+]
+ml = [
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+]
+ai = [
+    "google-genai>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+all = [
+    "python-docx>=1.1",
+    "playwright>=1.45",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+    "google-genai>=1.0",
+    "pytest>=8.0",
+]
+
+[project.scripts]
+copilot = "copilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["copilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
